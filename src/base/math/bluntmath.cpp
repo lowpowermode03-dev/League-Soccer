@@ -8,7 +8,9 @@ namespace blunted {
 unsigned int fastrandseed;
 unsigned int max_uint;
 
+#ifndef LEAGUE_SOCCER_PORTABLE
 std::mutex randMutex;
+#endif
 
 std::mt19937 rng_engine;
 std::uniform_real_distribution<float> rng_dist(0.0f, 1.0f);
@@ -68,9 +70,13 @@ inline real boostrandom() {
 real random(real min, real max) {
   float stretch = max - min;
 
+#ifndef LEAGUE_SOCCER_PORTABLE
   randMutex.lock();
+#endif
   real value = min + (boostrandom() * stretch);
+#ifndef LEAGUE_SOCCER_PORTABLE
   randMutex.unlock();
+#endif
   return value;
 }
 

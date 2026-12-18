@@ -9,6 +9,11 @@ build-*/
 vcpkg/
 vcpkg_installed/
 dist/
+web/wasm/build/
+web/wasm/dist/
+node_modules/
+__pycache__/
+*.py[cod]
 .zcode/
 tools/*_bin
 *.save

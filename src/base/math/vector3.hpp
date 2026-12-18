@@ -13,6 +13,7 @@
 #define _hpp_bluntmath_vector3
 
 #include <cmath>
+#include <ostream>
 
 #include "bluntmath.hpp"
 #include "matrix3.hpp"
