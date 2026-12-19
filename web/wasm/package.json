@@ -1,0 +1,14 @@
+{
+  "name": "@league-soccer/wasm-contract",
+  "private": true,
+  "type": "module",
+  "description": "Phase 2 embind and zero-copy state contracts; not a playable match by itself.",
+  "types": "./types/league_soccer.d.ts",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsc -p tsconfig.json && node --test tests/state_view.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

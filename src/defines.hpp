@@ -12,28 +12,39 @@
 #endif
 
 #include <algorithm>
+
+// The desktop engine historically exposes Boost types through this umbrella
+// header. Portable simulation targets deliberately do not inherit that
+// dependency (or Boost.Signals2's global callbacks); they include only the
+// standard library and the portable interfaces they actually use.
+#ifndef LEAGUE_SOCCER_PORTABLE
 #include <boost/intrusive_ptr.hpp>
 #include <boost/signals2.hpp>
 #include <boost/signals2/slot.hpp>
+#endif
+
 #include <cassert>
 #include <chrono>
 #include <cmath>
-#include <condition_variable>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <ctime>
 #include <deque>
-#include <filesystem>
-#include <fstream>
 #include <functional>
 #include <list>
 #include <map>
 #include <memory>
-#include <mutex>
 #include <string>
-#include <thread>
 #include <vector>
+
+#ifndef LEAGUE_SOCCER_PORTABLE
+#include <condition_variable>
+#include <filesystem>
+#include <fstream>
+#include <mutex>
+#include <thread>
+#endif
 
 // MSVC's CRT provides the "safe" _s variants of some C standard library
 // functions (fopen_s, strcpy_s, ...) as part of C11 Annex K. glibc / libc++
