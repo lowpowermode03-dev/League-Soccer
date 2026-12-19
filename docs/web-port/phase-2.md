@@ -223,14 +223,19 @@ the ten-step cap, invalid delta/input, two controllers, and reinitialization. Th
 cover canonical AI, rules, ball spin/collisions, or 22-player gameplay because the fake
 backend deliberately does not implement them.
 
-## 8. Remaining gate and Phase 3 entry criteria
+## 8. Remaining canonical gate and original Phase 3 entry criteria
+
+**Update 2026-12-18:** the operator subsequently authorized the separate compact TypeScript
+alternative documented in `phase-3.md` through `phase-5.md`. Its label is always **Compact TS
+demo — not canonical / not Wasm**. The criteria below remain mandatory for canonical frontend
+integration; the compact alternative does not satisfy, bypass, or relax them.
 
 No `emcmake`/`em++` SDK is installed in the environment. No actual `.wasm` link, browser
 execution, canonical match scenario, or 60 FPS measurement has occurred. The full-match
 command still stops at the legacy dependency tripwire; after that is fixed it also requires
 the canonical factory adapter.
 
-Before Phase 3 rendering:
+Before canonical Phase 3 rendering:
 
 1. Complete the Phase 1 extraction without weakening forbidden-dependency checks.
 2. Implement `CreateCanonicalMatchSimulation()` using the canonical rules/AI/physics, with
@@ -240,5 +245,6 @@ Before Phase 3 rendering:
    AI, input edges, score/phase transitions, and snapshot bytes; investigate libm/FP differences.
 5. Run the actual embind module in a browser/worker, verify config errors, reinitialization,
    memory-growth renewal, and zero-copy state identity, then measure frame time.
-6. Only then connect the Three.js renderer, skeletal animation, controls, and HUD in Phases
-   3 and 4. No frontend or replacement match engine is included in this phase.
+6. Only then connect the canonical Three.js renderer, skeletal animation, controls, and HUD in
+   Phases 3 and 4. Phase 2 included no canonical frontend or replacement match engine; the later
+   compact alternative is explicitly separate and is not canonical acceptance evidence.

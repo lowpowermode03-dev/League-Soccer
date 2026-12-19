@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07131d" />
+    <meta
+      name="description"
+      content="League-Soccer web engine laboratory: a Three.js broadcast presentation with an explicitly labeled compact simulation demo."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>League-Soccer // Web Engine Lab</title>
+  </head>
+  <body>
+    <main id="app" data-engine="loading">
+      <div id="viewport" aria-label="3D football match viewport"></div>
+
+      <header class="topbar">
+        <div class="brand" aria-label="League Soccer Web Engine Lab">
+          <span class="brand-mark">LS</span>
+          <span class="brand-copy"><strong>LEAGUE</strong><small>SOCCER // WEB LAB</small></span>
+        </div>
+        <div id="engine-badge" class="engine-badge" role="status">LOADING ENGINE</div>
+        <div class="top-actions">
+          <button id="camera-button" class="icon-button" type="button" title="Change camera (C)">CAMERA <kbd>C</kbd></button>
+          <button id="pause-button" class="icon-button" type="button" title="Pause (P)">PAUSE <kbd>P</kbd></button>
+        </div>
+      </header>
+
+      <section id="scoreboard" class="scoreboard" aria-label="Match scoreboard">
+        <div class="team team-home"><span id="home-name">NORTH CITY</span><small>HOME</small></div>
+        <strong id="home-score" class="score">0</strong>
+        <div class="match-clock"><strong id="match-clock">00:00</strong><small id="match-phase">FIRST HALF</small></div>
+        <strong id="away-score" class="score">0</strong>
+        <div class="team team-away"><span id="away-name">SOUTH ATLETIC</span><small>AWAY</small></div>
+      </section>
+
+      <aside class="telemetry-panel" aria-label="Performance telemetry">
+        <div><span>FPS</span><strong id="fps-value">--</strong></div>
+        <div><span>FRAME</span><strong id="frame-value">--</strong></div>
+        <div><span>QUALITY</span><strong id="quality-value">HIGH</strong></div>
+      </aside>
+
+      <aside id="active-player-card" class="active-player-card" aria-live="polite">
+        <small>ACTIVE PLAYER</small>
+        <strong id="active-player-name">--</strong>
+        <span id="active-player-meta">--</span>
+        <div class="stamina-track"><i id="stamina-fill"></i></div>
+      </aside>
+
+      <div id="power-hud" class="power-hud" aria-label="Shot power">
+        <div class="power-label"><span>SHOT POWER</span><strong id="power-value">0%</strong></div>
+        <div class="power-track"><i id="power-fill"></i><b></b><b></b><b></b></div>
+      </div>
+
+      <section class="minimap-panel" aria-label="Radar minimap">
+        <div class="panel-heading"><span>TACTICAL RADAR</span><small>LIVE</small></div>
+        <canvas id="minimap" width="320" height="200"></canvas>
+        <div class="radar-legend"><span><i class="home-dot"></i>HOME</span><span><i class="away-dot"></i>AWAY</span><span><i class="ball-dot"></i>BALL</span></div>
+      </section>
+
+      <section class="controls-panel" aria-label="Controls">
+        <div class="panel-heading"><span>CONTROLS</span><small id="input-device">KEYBOARD</small></div>
+        <div class="control-grid">
+          <span><kbd>WASD</kbd> Move</span><span><kbd>SHIFT</kbd> Sprint</span>
+          <span><kbd>J</kbd> Pass</span><span><kbd>K</kbd> Through</span>
+          <span><kbd>L</kbd> Hold / release shoot</span><span><kbd>I</kbd> Lob</span>
+          <span><kbd>U</kbd> Tackle</span><span><kbd>Q</kbd> Switch player</span>
+        </div>
+        <p>Xbox / PlayStation: left stick · A/Cross pass · X/Square through · RT/R2 shoot · LT/L2 lob · R1/RB sprint · Y/Triangle switch</p>
+      </section>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+      <section id="loading-screen" class="loading-screen">
+        <div class="loading-card">
+          <span class="eyebrow">WEB ENGINE LABORATORY</span>
+          <h1>LEAGUE<span>//</span>SOCCER</h1>
+          <p id="loading-message">Preparing the broadcast presentation…</p>
+          <div class="loading-track"><i></i></div>
+          <small id="loading-detail">Compact alternative engine · canonical C++ match remains a separate target</small>
+        </div>
+      </section>
+
+      <section id="error-screen" class="error-screen" hidden>
+        <div class="error-card">
+          <span class="eyebrow">ENGINE CONNECTION</span>
+          <h2>Unable to start the requested engine</h2>
+          <p id="error-message"></p>
+          <button id="compact-fallback-button" type="button">Open labeled compact demo</button>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

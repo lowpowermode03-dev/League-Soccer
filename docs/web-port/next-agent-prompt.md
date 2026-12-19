@@ -16,8 +16,15 @@ explicitly assigns one.
 Finish the **canonical headless C++ match simulation and prove it in real WebAssembly**. The
 previous agent implemented the build boundary, embind/TypeScript wrapper, and contract tests,
 but could not extract the legacy match or run Emscripten. Do not spend this task rewriting the
-wrapper, building a mock game, or starting the Three.js frontend. Your deliverable is a real
-22-player canonical match module plus reproducible native/Wasm evidence.
+wrapper or building another mock game. Your deliverable is a real 22-player canonical match
+module plus reproducible native/Wasm evidence.
+
+Update 2026-12-18: the operator subsequently authorized an explicitly labeled compact
+TypeScript alternative and web-port Phases 3–5. `web/client/` now contains that separate demo,
+its placeholder rig, controls, HUD, and validation tooling. Preserve it and its permanent
+“Compact TS demo — not canonical / not Wasm” label, but do not treat it as the canonical
+frontend, as evidence that the extraction gate passed, or as a substitute for this mission.
+Read `web/client/README.md` and `docs/web-port/phase-{3,4,5}.md` for its actual status.
 
 Read these files before editing; treat their claims as hypotheses to rerun, not as proof:
 
@@ -94,8 +101,9 @@ yourself; counts and status may have changed.
   on both C++ and TypeScript sides.
 - Simulation coordinates are metres/seconds/radians with Z up. Any Three.js conversion must
   use `(x,y,z)_sim -> (x,z,-y)_three` and conjugate quaternions by that same basis rotation.
-- Do not start Phase 3 rendering, skeletal animation, controls, or HUD until the canonical
-  native/Wasm acceptance evidence above exists. This task is the engine extraction and proof.
+- Do not confuse the existing compact-demo rendering, skeletal animation, controls, or HUD
+  with canonical validation. Any new canonical rendering/integration work must wait for the
+  canonical native/Wasm acceptance evidence above. This task is engine extraction and proof.
 - Do not report success based only on native fake-backend tests, a portable physics probe,
   CMake command generation, or syntax-only header checks. Those are useful but insufficient.
 - Work incrementally and keep each extraction slice reviewable. If you cannot finish the full

@@ -79,5 +79,11 @@ refreshes cached views at those boundaries.
   SDL, scene, audio, SQLite, or legacy media-path dependency is allowed in the core.
 
 Do not bypass the full-match gate with SDL/OpenGL compatibility ports or mistake the
-portable probe/fake backend for `initMatch` support. Phase 3 starts only after the canonical
-adapter passes native/Wasm scenario comparisons and supplies the required simulation data.
+portable probe/fake backend for `initMatch` support. Canonical Phase 3 integration starts only
+after the canonical adapter passes native/Wasm scenario comparisons and supplies the required
+simulation data.
+
+Update 2026-12-18: the operator explicitly authorized a separate, permanently labeled
+**Compact TS demo — not canonical / not Wasm** under `web/client/` while this gate remains
+unresolved. That alternative exercises the ABI and presentation tooling; it does not satisfy
+or relax any canonical integration criterion above.

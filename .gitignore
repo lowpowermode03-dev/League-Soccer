@@ -12,6 +12,11 @@ dist/
 web/wasm/build/
 web/wasm/dist/
 node_modules/
+coverage/
+playwright-report/
+test-results/
+web/client/artifacts/
+web/client/public/wasm/
 __pycache__/
 *.py[cod]
 .zcode/
